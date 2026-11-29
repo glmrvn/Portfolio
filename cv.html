@@ -25,25 +25,19 @@ a:hover {
   text-decoration: underline;
 }
 
-.site-nav {
-  width: 96%;
-  margin: 0 auto;
-  padding: 20px 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  font-size: 16px;
-  line-height: 24px;
-}
-
-.site-nav__back {
-  padding: 8px;
+.back {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+  padding: 12px;
+  border-radius: 50%;
+  background-color: inherit;
   font-size: 20px;
   line-height: 1;
 }
 
-.site-nav__back:hover {
+.back:hover {
   text-decoration: none;
 }
 
@@ -196,14 +190,9 @@ h2 {
 /* Mobile */
 
 @media (max-width: 640px) {
-  .site-nav {
-    width: 92%;
-    align-items: flex-start;
-  }
-
   .container {
     width: 90%;
-    padding: 40px 16px;
+    padding: 72px 16px 40px;
   }
 
   .header {
@@ -246,9 +235,7 @@ h2 {
   </style>
 </head>
 <body>
-  <header class="site-nav">
-    <a class="site-nav__back" href="./" aria-label="Back to home">←</a>
-  </header>
+  <a class="back" href="./" aria-label="Back to home">←</a>
   <div class="container">
     <div class="header">
       <img src="img/cv/ava.webp" width="92" height="92" fetchpriority="high" alt="Alex Dyakov" class="avatar" />
