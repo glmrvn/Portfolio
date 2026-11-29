@@ -81,6 +81,16 @@ main {
     line-height: 1;
 }
 
+.site-nav__back--fixed {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 1;
+    padding: 12px;
+    border-radius: 50%;
+    backdrop-filter: blur(4px);
+}
+
 .site-nav__back:hover {
     text-decoration: none;
 }
@@ -209,7 +219,7 @@ a:hover {
 }
 
 .cases-index__content {
-    margin-top: 112px;
+    margin-top: 188px;
 }
 
 .case-list__heading {
@@ -553,7 +563,7 @@ a:hover {
     }
 
     .cases-index__content {
-        margin-top: 48px;
+        margin-top: 124px;
     }
 
     .case-list__heading {
