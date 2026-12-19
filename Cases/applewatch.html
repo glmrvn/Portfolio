@@ -4,16 +4,27 @@
     <meta charset="UTF-8">
     <title>Alex Dyakov | Apple Watch App</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../style/case.css">
+    <link rel="stylesheet" href="../style/case.css?v=11">
+    <script defer src="../scripts/script.js?v=3"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-162849880-1"></script>
 </head>
 
 <body>
 
+<a class="site-nav__back site-nav__back--fixed" href="./" aria-label="Back to all cases" data-case-back-after="case-header" hidden>←</a>
+
+<nav class="site-nav site-nav__links case-contents" aria-label="On this page">
+    <a href="#overview" aria-current="location">Overview</a>
+    <a href="#design">Design</a>
+    <a href="#trip-details">Trip Details</a>
+    <a href="#prototype">Prototype</a>
+    <a href="#launch">Launch</a>
+</nav>
+
 <main>
 
     <!-- Project meta -->
-    <section class="project-meta">
+    <section class="project-meta" id="case-header">
         <dl class="project-meta__grid">
             <div class="project-meta__item">
                 <dt>Project</dt>
@@ -35,83 +46,78 @@
     <!-- Case content -->
     <section class="wrap">
 
-        <p>
-             Watch is the most popular smartwatch in the world and allows users to get relevant information quickly.
-            People use our mobile app to check traffic conditions and public transport. We decided it was important
-            to bring these features to  Watch as well.
-        </p>
-
-        <p>
-            Having a maps app is essential for convenience, time saving, and safety.
-            In 2018 we started the project with a focus on several key features.
+        <p id="overview">
+            How long will it take to get home? When does the next bus arrive? People already checked Yandex Maps
+            on their phones for answers. We built an Apple Watch app so they could check those same things at a glance.
         </p>
 
         <img
             src="../img/applewatch/watch_case_pic_1-min.jpg"
-            alt="Apple Watch app overview screen"
+            alt="Bird’s-eye view of the area and a traffic card with the estimated travel time home"
         >
 
-        <p>
-            One of the most useful features of Yandex Maps is the ability to view the city from a bird’s-eye perspective.
-            I had an idea to place compact modules with different types of information on a single screen.
-            Navigation between them is done using the Digital Crown or finger scrolling.
+        <h2 id="design">Design</h2>
+
+        <p class="case-text">
+            I came up with the idea for the Apple Watch app and was its sole designer. I organized the main
+            screen as a stack of compact cards. The map shows where you are, with traffic,
+            nearby transit, and weather below it. You can swipe or turn the Digital Crown to move through the cards,
+            then tap the one you want to explore.
         </p>
 
         <img
-            loading="lazy"
             src="../img/applewatch/watch_case_pic_2-min.jpg"
             alt="Modular layout of map features on Apple Watch"
         >
 
-        <p>
-            Starting from the top, the first module is the map itself.
-            It is simple but critical. The main idea is to show the map directly on the main screen as a module.
-            Each module can be tapped to access detailed information.
+        <p class="case-text">
+            I put a bird’s-eye view at the top of the main screen so you can see your position relative to nearby
+            stops and places as soon as the app opens. Tapping the card opens a full-screen map you can pan.
+            The location button centers the map on you again.
         </p>
 
         <img
-            loading="lazy"
             src="../img/applewatch/watch_case_pic_3-min.jpg"
-            alt="Map module displayed on the main Apple Watch screen"
+            alt="Map card, full-screen map, and a button to return to the current location"
         >
 
-        <p>
-            The next module shows traffic conditions. Traffic prediction is based on the time travel feature,
-            which helps users choose the best time to avoid congestion.
+        <h2 id="trip-details">Trip Details</h2>
+
+        <p class="case-text">
+            The traffic card shows current congestion and the estimated travel time home or to work. Tapping it opens
+            a forecast you can scroll through to see when traffic is expected to ease and decide when to leave.
         </p>
 
         <img
-            loading="lazy"
             src="../img/applewatch/watch_case_pic_4-min.jpg"
             alt="Traffic prediction module on Apple Watch"
         >
 
-        <p>
-            The app also provides real-time public transport information, including bus and metro schedules.
-            This module focuses on up-to-date transport data.
+        <p class="case-text">
+            The transit cards show live departures from nearby bus stops and how far it is to walk to a metro station.
+            You can tap a stop to see where it is on the map.
         </p>
 
         <img
-            loading="lazy"
             src="../img/applewatch/watch_case_pic_5-min.jpg"
-            alt="Public transport timetable module on Apple Watch"
+            alt="Live bus departures, walking time to a metro station, and a bus stop on the map"
         >
 
-        <p>
-            The final module is weather. Weather conditions influence traffic and the comfort of waiting
-            for public transport, so this information is an important part of the experience.
+        <p class="case-text">
+            The weather card shows current conditions and the feels-like temperature. The hourly forecast helps
+            you check what the weather will be like when you head out or wait for the bus.
         </p>
 
         <img
-            loading="lazy"
             src="../img/applewatch/watch_case_pic_6-min.jpg"
             alt="Weather information module on Apple Watch"
         >
 
-        <p>
-            To validate the concept, I created a detailed interactive prototype.
-            At that time, it was not possible to test prototypes directly on a physical Apple Watch.
-            The high-fidelity prototype helped answer all questions about how the app works.
+        <h2 id="prototype">Prototype</h2>
+
+        <p class="case-text">
+            I couldn’t run the prototype on a physical Apple Watch at the time, so I built it in Principle to review
+            how the cards came into view as you scrolled and how you moved into and out of a detail screen.
         </p>
 
         <video
@@ -126,13 +132,20 @@
             Your browser does not support the video tag.
         </video>
 
-        <p>
-            After release, the application was featured in the Best of watchOS 6 selection in 2019.
+        <h2 id="launch">Launch</h2>
+
+        <p class="case-text">
+            After launch, Apple featured Yandex Maps in the App Store’s Great Apps for Apple Watch collection.
+        </p>
+
+        <p class="case-text">
+            We also received positive feedback on the design from Apple and held several sessions to walk through
+            the app and explain the decisions behind it.
         </p>
 
         <img
             src="../img/applewatch/watch_case_pic_7-min.jpg"
-            alt="Apple Watch app featured in Best of watchOS 6"
+            alt="Yandex Maps featured in the App Store’s Great Apps for Apple Watch collection"
             class="last-img"
         >
 

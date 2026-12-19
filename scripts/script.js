@@ -46,6 +46,7 @@ if (backTrigger) {
 }
 
 const contents = document.querySelector('.case-contents');
+const contentsEnd = document.getElementById(contents?.dataset.caseContentsUntil ?? '');
 const chapters = Array.from(contents?.querySelectorAll('a[href^="#"]') ?? [], link => ({
     link,
     target: document.getElementById(link.hash.slice(1))
@@ -56,6 +57,12 @@ if (chapters.length) {
 
     function updateContents() {
         if (!contents.getClientRects().length) return;
+
+        if (contentsEnd) {
+            const menuBottom = contents.getBoundingClientRect().bottom;
+            const endTop = contentsEnd.getBoundingClientRect().top;
+            contents.style.visibility = endTop <= menuBottom + 16 ? 'hidden' : '';
+        }
 
         const atPageEnd = scrollY > 0 && Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight;
         let currentLink = chapters[0].link;

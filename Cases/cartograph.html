@@ -5,15 +5,30 @@
     <title>Alex Dyakov | Cartograph</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-162849880-1"></script>
-    <link rel="stylesheet" href="../style/case.css">
+    <link rel="stylesheet" href="../style/case.css?v=12">
+    <script defer src="../scripts/script.js?v=4"></script>
 </head>
 
 <body>
 
+<a class="site-nav__back site-nav__back--fixed" href="./" aria-label="Back to all cases" data-case-back-after="case-header" hidden>←</a>
+
+<nav class="site-nav site-nav__links case-contents" aria-label="On this page" data-case-contents-until="case-details">
+    <a href="#overview" aria-current="location">Overview</a>
+    <a href="#context">Context</a>
+    <a href="#layers">Layers</a>
+    <a href="#preview">Preview</a>
+    <a href="#zoom">Zoom &amp; Scale</a>
+    <a href="#styles">Shared Styles</a>
+    <a href="#fun">A Bit of Fun</a>
+    <a href="#releases">Branches</a>
+    <a href="#results">Results</a>
+</nav>
+
 <main>
 
     <!-- Project meta -->
-    <section class="project-meta">
+    <section class="project-meta" id="case-header">
         <dl class="project-meta__grid">
             <div class="project-meta__item">
                 <dt>Project</dt>
@@ -35,70 +50,136 @@
     <!-- Case content -->
     <section class="wrap">
 
-        <p>
-            We all use Figma or Sketch for interface design, but have you ever wondered what tool you need to create maps?
+        <p id="overview">
+            Cartograph is the internal editor we built for Yandex Maps to style the map and prepare updates for release.
         </p>
 
         <p>
-            If you are a big company, such as Yandex, you should have great tools and invest in your processes.
-            That's why we developed Cartograph in 2018. It is our internal tool for creating and publishing maps.
-        </p>
-
-        <p>
-            Here is a sneak peek of my work and the Cartograph interface.
+            A single map layer can look different depending on zoom level, the data it displays, and whether the map is
+            in day or night mode. I designed the full workflow, from editing and previewing those rules to comparing,
+            merging, and publishing changes to the live map.
         </p>
 
         <img
             src="../img/cartograph/cartograph_case_0.jpg"
-            alt="Cartograph main interface"
-            loading="lazy"
+            width="1880"
+            height="948"
+            alt="The Cartograph editor with a layer tree, styling controls, and a live map preview"
         >
 
-        <p>
-            Working with layers. Each layer is a sheet of data to which a style is applied.
-            You can edit individual layers as well as entire groups of layers.
+        <h2 id="context">Context</h2>
+
+        <p class="case-text">
+            Yandex Maps used to publish map updates once a month. Previewing a single style change took minutes.
+            A cartographer adjusting a road or a label had to wait for the preview, check the change at different zoom levels,
+            and repeat the process after the next adjustment.
+        </p>
+
+        <p class="case-text">
+            Cartograph brought editing and preview into the same workspace. Cartographers could see a change on the map
+            in seconds, adjust it, and check it again while they worked.
+        </p>
+
+        <h2 id="layers">Layers</h2>
+
+        <p class="case-text">
+            Roads, labels, and transit features all had their own layers. I organized them in a tree so cartographers
+            could find a layer, select several at once, and group or reorder them. The panel shows which layers are hidden,
+            which are selected, and which have unsaved changes.
         </p>
 
         <img
             src="../img/cartograph/cartograph_case_1.jpg"
-            alt="Working with layers in Cartograph"
+            width="1880"
+            height="1270"
+            alt="Layer panel specifications for grouping, filtering, drag and drop, and selection states"
             loading="lazy"
         >
 
-        <p>
-            Layer settings. Different types of data have their own settings.
+        <p class="case-text">
+            I separated the rules that determine where a layer appears from the controls for how it looks. For a road layer,
+            that means filters and zoom limits on one side and width, color, and borders on the other. I designed reusable
+            inputs for values, colors, images, and other settings so each layer type could use the controls it needed.
         </p>
 
         <img
             src="../img/cartograph/cartograph_case_settings_1-min.jpeg"
-            alt="Layer settings panel"
+            width="2518"
+            height="1302"
+            alt="Line styling controls alongside common layer settings for visibility and filters"
             loading="lazy"
         >
 
         <img
             src="../img/cartograph/cartograph_case_settings_2-min.jpeg"
-            alt="Additional layer settings"
+            width="2710"
+            height="1368"
+            alt="Reusable inputs for color, opacity, images, and dashed lines, with their interaction states"
             loading="lazy"
         >
 
-        <p>
-            Zoom logic. For precise adjustment across zoom levels, breakpoints or smooth value transitions are used.
+        <h2 id="preview">Preview</h2>
+
+        <p class="case-text">
+            Cartographers needed to see how styles held up in different places and conditions. I designed controls
+            for switching the map preview between locations, languages, and day and night modes, and for checking overlays
+            such as traffic and parking. An edit history showed what had changed along the way.
+        </p>
+
+        <img
+            src="../img/cartograph/cartograph_case_3.jpg"
+            width="1880"
+            height="1088"
+            alt="Map preview controls for layers, zoom, and saved locations, alongside edit history"
+            loading="lazy"
+        >
+
+        <p class="case-text">
+            I designed keyboard shortcuts for frequent actions and used tooltips to show those shortcuts
+            next to the controls.
+        </p>
+
+        <img
+            src="../img/cartograph/cartograph_case_3_2.jpg"
+            width="1880"
+            height="1188"
+            alt="Keyboard shortcut reference and tooltip specifications for editor controls"
+            loading="lazy"
+        >
+
+        <h2 id="zoom">Zoom &amp; Scale</h2>
+
+        <p class="case-text">
+            A label that helps you find a street can clutter a city overview. I designed a control for setting values
+            at specific zoom levels and choosing whether they change in steps or gradually between those levels.
+            An indicator shows the current zoom against the scale so you can relate a value to what you see on the map.
         </p>
 
         <img
             src="../img/cartograph/cartograph_case_5.jpg"
-            alt="Zoom logic example"
+            width="1880"
+            height="1088"
+            alt="Zoom-dependent color settings with editable stops and an indicator for the current zoom"
             loading="lazy"
         >
 
+        <p class="case-text">
+            The same controls work for properties such as color and opacity. I also designed a way to style features
+            based on their data attributes, such as the type of road.
+        </p>
+
         <img
             src="../img/cartograph/cartograph_case_3_1.jpg"
-            alt="Zoom breakpoints configuration"
+            width="1880"
+            height="1088"
+            alt="Zoom settings for color, opacity, and images, alongside styling by a data attribute"
             loading="lazy"
         >
 
         <video
             id="small-video"
+            width="828"
+            height="1100"
             autoplay
             loop
             muted
@@ -108,74 +189,93 @@
             <source src="../img/cartograph/cartograph_zoom.mp4" type="video/mp4">
         </video>
 
-        <p>
-            Working with colors. The color picker supports all color schemes.
-            Styles can be saved and updated.
-        </p>
-
-        <img
-            src="../img/cartograph/cartograph_case_2.jpg"
-            alt="Color picker interface"
-            loading="lazy"
-        >
-
-        <img
-            src="../img/cartograph/cartograph_case_color-min.jpeg"
-            alt="Color styles configuration"
-            loading="lazy"
-        >
-
-        <p>
-            Settings. You can choose to display all types of data and customize Cartograph to your liking.
-        </p>
-
-        <img
-            src="../img/cartograph/cartograph_case_3.jpg"
-            alt="Global settings screen"
-            loading="lazy"
-        >
-
-        <img
-            src="../img/cartograph/cartograph_case_3_2.jpg"
-            alt="Additional settings options"
-            loading="lazy"
-        >
-
-        <p>
-            JSON editor. You can write styles for the map using code if needed.
+        <p class="case-text">
+            For cartographers who needed to edit a style directly, I kept a JSON editor next to the visual controls.
+            It showed whether the code was valid and highlighted syntax errors in the editor.
         </p>
 
         <img
             src="../img/cartograph/cartograph_case_5_1.jpg"
-            alt="JSON style editor"
+            width="1880"
+            height="1170"
+            alt="JSON editing panel with syntax highlighting, validation, and an inline error state"
             loading="lazy"
         >
 
-        <p>
-            Working with branches. Efficient branch management and release system similar to GitHub.
+        <h2 id="styles">Shared Styles</h2>
+
+        <p class="case-text">
+            A single library color could be used by several layers. In the color picker, I made saving a new color
+            and updating the shared color separate actions. Cartographers could search by name or filter by tags.
         </p>
 
         <img
-            src="../img/cartograph/cartograph_case_6.jpg"
-            alt="Branch management interface"
+            src="../img/cartograph/cartograph_case_2.jpg"
+            width="1880"
+            height="1038"
+            alt="Color picker showing the difference between saving a new color and updating a library entry"
             loading="lazy"
         >
 
-        <p>
-            And some design fun.
+        <p class="case-text">
+            I put the day and night variants side by side in the library editor and showed where each color was used.
+            That gave cartographers a way to check which layers and markers an edit would affect before saving.
+        </p>
+
+        <img
+            src="../img/cartograph/cartograph_case_color-min.jpeg"
+            width="2244"
+            height="1684"
+            alt="Shared color editor with day and night variants and a list of places where the color is used"
+            loading="lazy"
+        >
+
+        <h2 id="fun">A Bit of Fun</h2>
+
+        <p class="case-text">
+            I had some fun with the 404 and 500 pages. I used oversized error codes and sliced lettering
+            to make the screens look like they had glitched.
         </p>
 
         <img
             src="../img/cartograph/cartograph_case_7.jpg"
-            alt="Experimental map styles"
+            width="1880"
+            height="796"
+            alt="Cartograph concepts for page-not-found and server error screens"
             loading="lazy"
         >
 
-        <p>
-            Mocks.
+        <h2 id="releases">Branches, Merges, and Releases</h2>
+
+        <p class="case-text">
+            I came up with Cartograph’s tool for managing branches, merges, and releases. Cartographers already edited
+            and previewed the map here, so I wanted them to prepare and publish releases in the same place.
+        </p>
+
+        <p class="case-text">
+            I designed the merge screen so cartographers could choose a branch, compare individual changes, and decide
+            what to bring into the main style. I also designed how to resolve conflicts, check a branch’s status,
+            and manage experiments on a branch.
+        </p>
+
+        <img
+            src="../img/cartograph/cartograph_case_6.jpg"
+            width="1880"
+            height="800"
+            alt="Branch selection and a comparison of individual changes before merging"
+            loading="lazy"
+        >
+
+        <h2 id="results">Results</h2>
+
+        <p class="case-text">
+            Cartograph helped Yandex Maps move to regular map releases. Cartographers could prepare changes for the next
+            update while keeping work that still needed review or experimentation in separate branches.
         </p>
 
         <video
+            width="2880"
+            height="1696"
             autoplay
             loop
             muted
@@ -189,7 +289,7 @@
     </section>
 
     <!-- Team & details -->
-    <section class="project-meta">
+    <section class="project-meta" id="case-details">
         <dl class="project-meta__grid">
 
             <div class="project-meta__item">

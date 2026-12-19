@@ -5,15 +5,28 @@
     <title>Alex Dyakov | CarPlay & Android Auto</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-162849880-1"></script>
-    <link rel="stylesheet" href="../style/case.css">
+    <link rel="stylesheet" href="../style/case.css?v=11">
+    <script defer src="../scripts/script.js?v=4"></script>
 </head>
 
 <body>
 
+<a class="site-nav__back site-nav__back--fixed" href="./" aria-label="Back to all cases" data-case-back-after="case-header" hidden>←</a>
+
+<nav class="site-nav site-nav__links case-contents" aria-label="On this page" data-case-contents-until="case-details">
+    <a href="#overview" aria-current="location">Overview</a>
+    <a href="#design">Design</a>
+    <a href="#free-drive">Free Drive</a>
+    <a href="#route-guidance">Route Guidance</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#testing">Testing</a>
+    <a href="#launch">Launch</a>
+</nav>
+
 <main>
 
     <!-- Project meta -->
-    <section class="project-meta">
+    <section class="project-meta" id="case-header">
         <dl class="project-meta__grid">
             <div class="project-meta__item">
                 <dt>Project</dt>
@@ -35,25 +48,24 @@
     <!-- Case content -->
     <section class="wrap">
 
-        <p>
-             CarPlay and Android Auto are becoming increasingly popular, and most new cars support them.
-            As a leading geo-application, Yandex is committed to staying at the forefront of innovation.
-        </p>
-
-        <p>
-            Supporting CarPlay and Android Auto has been one of the most requested features by our users.
-            By integrating these platforms, we aim to enhance the user experience and maintain our competitive edge in the market.
+        <p id="overview">
+            Drivers kept asking us to bring Yandex Maps and Yandex Navigator to their car’s built-in screen.
+            Support for CarPlay and Android Auto was one of the most requested features, and drivers repeatedly
+            asked for CarPlay in App Store reviews. Those requests were the starting point for the project.
         </p>
 
         <img
             src="../img/carplay/carplay_case_pic_2-min.jpg"
-            alt="CarPlay main interface"
-            loading="lazy"
+            alt="App Store reviews asking Yandex Maps to support CarPlay"
         >
 
-        <p>
-            The key challenge was to create two apps (Maps and Navigator) on two platforms.
-            As a result, our apps are at the top of stores, and we published 4 apps in 1 day.
+        <h2 id="design">Design</h2>
+
+        <p class="case-text">
+            I designed the in-car experience for Yandex Maps and Yandex Navigator on CarPlay and Android Auto
+            and defined the scope of the first release. We used a shared navigation library so both apps could offer
+            the same core flows: search, saved places, Free Drive, and route guidance. I adapted the controls to Apple’s
+            and Google’s guidelines and worked through which actions could be done by voice.
         </p>
 
         <video
@@ -66,22 +78,21 @@
             <source src="../img/carplay/cp.mp4" type="video/mp4">
         </video>
 
-        <p>
-            I started with analytics and guides. New applications and young platforms are usually a problem.
-        </p>
-
-        <p>
-            Also, if you're building something for cars, you need the right environment for testing first mockups.
+        <p class="case-text">
+            We used a physical cockpit setup to try the early mockups from the driver’s seat.
         </p>
 
         <img
             src="../img/carplay/carplay_case_pic_5-min.jpg"
-            alt="Testing environment for CarPlay"
-            loading="lazy"
+            alt="Car cockpit set up indoors to test early interface mockups"
         >
 
-        <p>
-            The next step was the app architecture. The prototype showing starting screen and the freedrive mode.
+        <h2 id="free-drive">Free Drive</h2>
+
+        <p class="case-text">
+            Even on a familiar drive, the map can help with traffic, speed limits, and camera alerts. I designed a mode
+            that takes over when the car starts moving without an active route. On CarPlay, the top bar and map controls
+            hide automatically, and drivers can bring them back by touching the screen or using the car’s controls.
         </p>
 
         <video
@@ -94,124 +105,121 @@
             <source src="../img/carplay/cp_freedrive.mp4" type="video/mp4">
         </video>
 
-        <p>
-            When the user starts moving, we hide the top bar and controls, which you can easily bring back if you touch the display or use the controls.
-        </p>
-
         <img
             src="../img/carplay/carplay_case_pic_7-min.jpg"
-            alt="Driving mode interface"
-            loading="lazy"
+            alt="Default map controls compared with the Free Drive screen"
         >
 
-        <p>
-            The same on the driving screen:
-        </p>
+        <h2 id="route-guidance">Route Guidance</h2>
 
-        <img
-            src="../img/carplay/carplay_case_pic_15-min.jpg"
-            alt="Driving screen layout"
-            loading="lazy"
-        >
-
-        <p>
-            The key feature of CarPlay for us was the Dashboard.
-            When you get into your car, you will immediately see Yandex Maps, it will start automatically.
-        </p>
-
-        <img
-            src="../img/carplay/carplay_case_pic_8-min.jpg"
-            alt="CarPlay dashboard"
-            loading="lazy"
-        >
-
-        <p>
-            Driving mode:
-        </p>
-
-        <img
-            src="../img/carplay/carplay_case_pic_18-min.jpg"
-            alt="Driving mode overview"
-            loading="lazy"
-        >
-
-        <img
-            src="../img/carplay/carplay_case_pic_10-min.jpg"
-            alt="Navigation in driving mode"
-            loading="lazy"
-        >
-
-        <p>
-            You can use your voice for searching places. After that, we show a map with the result on which you can select.
+        <p class="case-text">
+            Drivers can ask for a destination by voice and see the results on the map. Selecting a place opens route
+            options so they can compare travel time and distance before starting guidance.
         </p>
 
         <img
             src="../img/carplay/carplay_case_pic_12-min.jpg"
-            alt="Voice search result"
-            loading="lazy"
+            alt="Voice search result for a gas station, shown on the map"
         >
-
-        <p>
-            Then once you have chosen a location we are ready to see the directions and start driving.
-        </p>
 
         <img
             src="../img/carplay/carplay_case_pic_13-min.jpg"
-            alt="Route overview"
-            loading="lazy"
+            alt="Route alternatives with travel times and distances"
         >
 
-        <p>
-            Here you can see lane hints on the map, speed limits with camera alerts, the ETA overview that shows all your route status.
+        <p class="case-text">
+            I gave the next turn the most prominent spot on the guidance screen. Speed limits and camera alerts sit
+            next to the map. The arrival estimate and traffic along the route stay visible when the top bar and map
+            controls are hidden.
         </p>
 
         <img
             src="../img/carplay/carplay_case_pic_14-min.jpg"
-            alt="Lane hints and ETA"
-            loading="lazy"
+            alt="Guidance screen showing the next turn, lane arrows, speed limit, camera alert, and arrival estimate"
         >
 
-        <p>
-            We use contextual lane hints on the route from the mobile app, but we've simplified it and only show lanes without additional information.
+        <img
+            src="../img/carplay/carplay_case_pic_15-min.jpg"
+            alt="Guidance screen before and after the driver brings back the controls"
+        >
+
+        <p class="case-text">
+            I simplified the mobile app’s lane hints for the car screen. The lane arrows sit by the relevant turn
+            on the map, while the separate maneuver banner carries the distance and street name.
         </p>
 
         <img
             src="../img/carplay/carplay_case_pic_16-min.jpg"
-            alt="Simplified lane hints"
-            loading="lazy"
+            alt="Mobile lane hints compared with the simplified arrows on the car screen"
         >
 
-        <p>
-            A lot of testing and release.
+        <h2 id="dashboard">Dashboard</h2>
+
+        <p class="case-text">
+            CarPlay Dashboard gives the map less space because it shares the screen with other apps. I designed a compact
+            view that keeps the current position and speed limit visible alongside shortcuts to Home and Work.
+        </p>
+
+        <img
+            src="../img/carplay/carplay_case_pic_8-min.jpg"
+            alt="CarPlay Dashboard with the map and Home and Work shortcuts"
+        >
+
+        <p class="case-text">
+            During a trip, the Dashboard makes room for the next turn and lane hints beside the map. I explored compact
+            layouts for the arrival estimate and actions such as starting a suggested route or continuing on the phone.
+        </p>
+
+        <img
+            src="../img/carplay/carplay_case_pic_18-min.jpg"
+            alt="CarPlay Dashboard during guidance, with directions, arrival time, and music controls"
+        >
+
+        <img
+            src="../img/carplay/carplay_case_pic_10-min.jpg"
+            alt="Explorations of day and night arrival panels and compact Dashboard actions"
+        >
+
+        <h2 id="testing">Testing</h2>
+
+        <p class="case-text">
+            We tested Android Auto internally before launch. For CarPlay, we built both apps on the work we had done
+            in a test app. We tried the first builds on a bench setup and in the car to check how well the layouts
+            held up on a dashboard display and what drivers could read at a glance.
         </p>
 
         <img
             src="../img/carplay/carplay_case_pic_20-min.jpg"
-            alt="Testing phase"
-            loading="lazy"
+            alt="The first build being tested in a car and on a bench setup"
         >
 
-        <img
-            src="../img/carplay/carplay_case_pic_22-min.jpg"
-            alt="Release preparation"
-            loading="lazy"
-        >
+        <h2 id="launch">Launch</h2>
 
-        <p>
-            As a result, our apps are at the top of stores, and we published 4 apps in 1 day.
+        <p class="case-text">
+            Yandex Maps and Yandex Navigator launched on CarPlay and Android Auto on the same day, bringing both apps
+            to the car’s built-in screen as part of Yandex Plus. Daily use across the two platforms grew after launch.
+        </p>
+
+        <p class="case-text">
+            After release, we refined the CarPlay Dashboard and added gestures and redesigned guidance controls
+            on Android Auto.
         </p>
 
         <img
+            src="../img/carplay/carplay_case_pic_22-min.jpg"
+            alt="The released CarPlay navigation interface on a built-in car display"
+        >
+
+        <img
             src="../img/carplay/carplay_case_pic_21-min.jpg"
-            alt="Final result"
+            alt="Articles and video reviews covering the CarPlay and Android Auto launch"
             class="last-img"
-            loading="lazy"
         >
 
     </section>
 
     <!-- Team & details -->
-    <section class="project-meta">
+    <section class="project-meta" id="case-details">
         <dl class="project-meta__grid">
 
             <div class="project-meta__item">
@@ -224,8 +232,22 @@
             </div>
 
             <div class="project-meta__item">
-                <dt>Type</dt>
-                <dd>New App for CarPlay & Android Auto</dd>
+                <dt>Publications</dt>
+                <dd>
+                    <a href="https://9to5google.com/2021/08/17/yandex-maps-now-includes-android-auto-support-but-only-in-russia/" target="_blank" rel="noopener noreferrer">9to5Google</a><br>
+                    <a href="https://www.androidpolice.com/2021/08/16/android-auto-gets-another-navigation-alternative-to-google-maps/" target="_blank" rel="noopener noreferrer">Android Police</a><br>
+                    <a href="https://www.phonearena.com/news/google-maps-has-new-russian-rival-yandex-maps_id134404" target="_blank" rel="noopener noreferrer">PhoneArena</a><br>
+                    <a href="https://www.autoevolution.com/news/new-google-maps-and-waze-alternative-now-available-on-carplay-167346.html" target="_blank" rel="noopener noreferrer">autoevolution</a><br>
+                    <a href="https://eng.autostat.ru/news/20416/" target="_blank" rel="noopener noreferrer">AUTOSTAT</a><br>
+                    <a href="https://vc.ru/transport/271804-yandekskarty-i-yandeksnavigator-poyavilis-v-carplay-i-android-auto" target="_blank" rel="noopener noreferrer" hreflang="ru">vc.ru</a><br>
+                    <a href="https://rozetked.me/reviews/18323-obzor-yandeks-kart-i-navigatora-v-apple-carplay-i-android-auto" target="_blank" rel="noopener noreferrer" hreflang="ru">Rozetked</a><br>
+                    <a href="https://kod.ru/obzor-yandex-navigator-carplay" target="_blank" rel="noopener noreferrer" hreflang="ru">Kod</a><br>
+                    <a href="https://mobile-review.com/all/reviews/auto/yandeks-navigator-prishel-na-android-auto-i-apple-carplay/" target="_blank" rel="noopener noreferrer" hreflang="ru">Mobile-review</a><br>
+                    <a href="https://www.youtube.com/watch?v=WCeuQwZVMys" target="_blank" rel="noopener noreferrer" hreflang="ru">Wylsacom</a><br>
+                    <a href="https://motor.ru/news/yandex-update-04-08-2021.htm" target="_blank" rel="noopener noreferrer" hreflang="ru">Motor.ru</a><br>
+                    <a href="https://www.autonews.ru/news/610971789a794783f501e5f0" target="_blank" rel="noopener noreferrer" hreflang="ru">Autonews</a><br>
+                    <a href="https://www.kia.ru/press/news/309/" target="_blank" rel="noopener noreferrer" hreflang="ru">Kia</a>
+                </dd>
             </div>
 
             <div class="project-meta__item">

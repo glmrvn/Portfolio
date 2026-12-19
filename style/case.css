@@ -120,7 +120,7 @@ main {
     color: var(--text);
 }
 
-.profile-case :is(img, video)[width][height] {
+.wrap :is(img, video)[width][height] {
     height: auto;
 }
 
@@ -407,7 +407,7 @@ a:hover {
 }
 
 #small-video {
-    width: 640px;
+    width: min(640px, 100%);
     margin: 0 auto;
     position: relative;
     z-index: -1;
