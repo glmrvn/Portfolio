@@ -112,6 +112,36 @@ main {
     text-decoration: none;
 }
 
+.case-contents {
+    display: none;
+}
+
+.case-contents a[aria-current="location"] {
+    color: var(--text);
+}
+
+.profile-case :is(img, video)[width][height] {
+    height: auto;
+}
+
+@media (min-width: 1240px) {
+    .case-contents {
+        position: fixed;
+        inset: 50% auto auto 2%;
+        transform: translateY(-50%);
+        display: grid;
+        gap: 0;
+        width: auto;
+        padding: 0;
+    }
+}
+
+@media (min-width: 1240px) and (prefers-reduced-motion: no-preference) {
+    html:has(.case-contents) {
+        scroll-behavior: smooth;
+    }
+}
+
 /* =========================
    Content wrapper
    ========================= */

@@ -5,44 +5,13 @@
     <title>Alex Dyakov | Yandex Maps Profile</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-162849880-1"></script>
-    <link rel="stylesheet" href="../style/case.css">
-    <style>
-        .case-contents {
-            display: none;
-        }
-
-        .case-contents a[aria-current="location"] {
-            color: var(--text);
-        }
-
-        .profile-case img,
-        .profile-case video {
-            height: auto;
-        }
-
-        @media (min-width: 1240px) {
-            .case-contents {
-                position: fixed;
-                inset: 50% auto auto 2%;
-                transform: translateY(-50%);
-                display: grid;
-                gap: 0;
-                width: auto;
-                padding: 0;
-            }
-        }
-
-        @media (min-width: 1240px) and (prefers-reduced-motion: no-preference) {
-            html {
-                scroll-behavior: smooth;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../style/case.css?v=11">
+    <script defer src="../scripts/script.js?v=2"></script>
 </head>
 
 <body>
 
-<a class="site-nav__back site-nav__back--fixed" href="./" aria-label="Back to all cases" id="case-back" hidden>←</a>
+<a class="site-nav__back site-nav__back--fixed" href="./" aria-label="Back to all cases" data-case-back-after="case-header" hidden>←</a>
 
 <nav class="site-nav site-nav__links case-contents" aria-label="On this page">
     <a href="#overview" aria-current="location">Overview</a>
@@ -58,7 +27,7 @@
 <main>
 
     <!-- Project meta -->
-    <section class="project-meta">
+    <section class="project-meta" id="case-header">
         <dl class="project-meta__grid">
             <div class="project-meta__item">
                 <dt>Project</dt>
@@ -356,41 +325,6 @@
     <a href="https://medium.com/@glmrvn" target="_blank" rel="noopener noreferrer">medium</a>
     <a href="https://www.facebook.com/glmrvn" target="_blank" rel="noopener noreferrer">fb</a>
 </footer>
-
-<script>
-    const backLink = document.getElementById('case-back');
-    const projectHeader = document.querySelector('main > .project-meta');
-    new IntersectionObserver(([entry]) => {
-        backLink.hidden = entry.isIntersecting;
-    }).observe(projectHeader);
-
-    const contents = document.querySelector('.case-contents');
-    const chapters = [...contents.querySelectorAll('a')].map(link => ({
-        link,
-        target: document.getElementById(link.hash.slice(1))
-    }));
-    let activeLink = chapters[0].link;
-
-    function updateContents() {
-        if (!contents.getClientRects().length) return;
-
-        let currentLink = chapters[0].link;
-        for (const { link, target } of chapters) {
-            if (target.getBoundingClientRect().top > innerHeight / 4) break;
-            currentLink = link;
-        }
-
-        if (currentLink === activeLink) return;
-        activeLink.removeAttribute('aria-current');
-        currentLink.setAttribute('aria-current', 'location');
-        activeLink = currentLink;
-    }
-
-    window.addEventListener('scroll', updateContents, { passive: true });
-    window.addEventListener('resize', updateContents);
-    window.addEventListener('load', updateContents);
-    updateContents();
-</script>
 
 </body>
 </html>

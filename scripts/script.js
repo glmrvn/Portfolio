@@ -8,6 +8,7 @@ function changeOpacity(value) {
 window.onscroll = function() {scrollFunction()};
 function scrollFunction() {
   var button = document.getElementById("floating-button-cases");
+  if (!button) return;
   
   if (document.body.scrollTop > 600 || document.documentElement.scrollTop > 600) {
     button.classList.add("show");
@@ -34,3 +35,42 @@ function scrollFunction() {
 //   }
   
 // }
+
+const backLink = document.querySelector('[data-case-back-after]');
+const backTrigger = backLink && document.getElementById(backLink.dataset.caseBackAfter);
+
+if (backTrigger) {
+    new IntersectionObserver(([entry]) => {
+        backLink.hidden = entry.isIntersecting;
+    }).observe(backTrigger);
+}
+
+const contents = document.querySelector('.case-contents');
+const chapters = Array.from(contents?.querySelectorAll('a[href^="#"]') ?? [], link => ({
+    link,
+    target: document.getElementById(link.hash.slice(1))
+})).filter(chapter => chapter.target);
+
+if (chapters.length) {
+    let activeLink = contents.querySelector('[aria-current="location"]');
+
+    function updateContents() {
+        if (!contents.getClientRects().length) return;
+
+        let currentLink = chapters[0].link;
+        for (const { link, target } of chapters) {
+            if (target.getBoundingClientRect().top > innerHeight / 4) break;
+            currentLink = link;
+        }
+
+        if (currentLink === activeLink) return;
+        activeLink?.removeAttribute('aria-current');
+        currentLink.setAttribute('aria-current', 'location');
+        activeLink = currentLink;
+    }
+
+    window.addEventListener('scroll', updateContents, { passive: true });
+    window.addEventListener('resize', updateContents);
+    window.addEventListener('load', updateContents);
+    updateContents();
+}
