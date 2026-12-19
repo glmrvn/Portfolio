@@ -2,13 +2,58 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Alex Dyakov | Profile</title>
+    <title>Alex Dyakov | Yandex Maps Profile</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-162849880-1"></script>
     <link rel="stylesheet" href="../style/case.css">
+    <style>
+        .case-contents {
+            display: none;
+        }
+
+        .case-contents a[aria-current="location"] {
+            color: var(--text);
+        }
+
+        .profile-case img,
+        .profile-case video {
+            height: auto;
+        }
+
+        @media (min-width: 1240px) {
+            .case-contents {
+                position: fixed;
+                inset: 50% auto auto 2%;
+                transform: translateY(-50%);
+                display: grid;
+                gap: 0;
+                width: auto;
+                padding: 0;
+            }
+        }
+
+        @media (min-width: 1240px) and (prefers-reduced-motion: no-preference) {
+            html {
+                scroll-behavior: smooth;
+            }
+        }
+    </style>
 </head>
 
 <body>
+
+<a class="site-nav__back site-nav__back--fixed" href="./" aria-label="Back to all cases" id="case-back" hidden>←</a>
+
+<nav class="site-nav site-nav__links case-contents" aria-label="On this page">
+    <a href="#overview" aria-current="location">Overview</a>
+    <a href="#context">Context</a>
+    <a href="#problem">Problem</a>
+    <a href="#map-controls">Map controls</a>
+    <a href="#profile-entry">Profile entry</a>
+    <a href="#contributions">Contributions</a>
+    <a href="#following">Following</a>
+    <a href="#results">Results</a>
+</nav>
 
 <main>
 
@@ -33,80 +78,110 @@
     </section>
 
     <!-- Case content -->
-    <section class="wrap">
+    <section class="wrap profile-case">
 
-        <p>
-            The UGC is what makes our product stand out in the market.
-            A profile must effectively motivate and retain users to collect data.
-        </p>
-
-        <p>
-            Now, we have the profile that allows feedback and photos collection,
-            and lets you follow friends. It wasn't always this way.
+        <p id="overview">
+            I led the redesign of the Yandex Maps profile. We turned an app menu into a place to manage contributions,
+            review places you've visited, and discover places through people you follow.
         </p>
 
         <img
             src="../img/profile/profile_case_1-min.jpg"
-            alt="Initial profile state"
+            width="1880"
+            height="1864"
+            alt="Yandex Maps profile with contribution statistics and a feed, alongside its privacy settings"
             loading="lazy"
         >
 
-        <p>
-            When I first started working on the profile in early 2020,
-            we didn’t really have a profile, it was a menu.
+        <h2 id="context">Context</h2>
+
+        <p class="case-text">
+            A maps app helps people choose where to go as well as how to get there. A photo shows what a place is like, a review
+            tells you what someone experienced, and a correction keeps the listing useful when something changes. Maps relies on
+            people who have been there to add those details.
+        </p>
+
+        <p class="case-text">
+            Our goal was to make it easier for people to share what they knew about a place and help others use that information
+            to decide where to go. For Maps, that meant more firsthand information about places and another way for people to discover
+            local businesses.
+        </p>
+
+        <h2 id="problem">Problem</h2>
+
+        <p class="case-text">
+            On mobile, account actions sat alongside map controls and saved places in a single menu. It was hard for contributors
+            to see what they had added or find something useful to do next. For readers, reviews helped once they had opened a
+            place listing. The menu gave people no way to follow reviewers and see what they recommended.
+        </p>
+
+        <h2 id="map-controls">Move map controls onto the map</h2>
+
+        <p class="case-text">
+            I started working on the profile as a lead designer. My first decision was to move layer controls onto the map, where people
+            could use them without opening the menu. That made room for a name, an avatar, and personal activity.
         </p>
 
         <img
             src="../img/profile/profile_case_2-min.jpg"
+            width="1880"
+            height="1968"
             alt="Early menu version"
             loading="lazy"
         >
 
-        <p>
-            This menu was cluttered. My first move was to extract the map settings
-            into a separate control directly on the map.
-        </p>
-
         <img
             src="../img/profile/profile_case_3-min.jpg"
+            width="1880"
+            height="1928"
             alt="Map settings extracted"
             loading="lazy"
         >
 
-        <p>
-            A layer control has appeared on the main screen.
-            A tooltip explained the changes.
+        <p class="case-text">
+            I added a tooltip to show existing users where to find the layer control. People switched layers more often after the change.
         </p>
 
         <img
             src="../img/profile/profile_case_4-min.jpg"
+            width="1880"
+            height="1928"
             alt="Layer control tooltip"
             loading="lazy"
         >
 
-        <p>
-            Things got better, but it was still a menu.
-            Let's add user attributes and transform the menu into a profile.
+        <p class="case-text">
+            In the next iteration, I added a “Reviews and edits” entry to the profile. It opened a section where contributors
+            could find their reviews, photos, and edits from Yandex Maps and Yandex's community map in one place.
         </p>
 
         <img
             src="../img/profile/profile_case_5-min.jpg"
+            width="1880"
+            height="1872"
             alt="Profile attributes added"
             loading="lazy"
         >
 
-        <p>
-            Profile entrypoint. We decided to make the search more prominent
-            and move the new profile control there.
+        <h2 id="profile-entry">Put the profile on the home screen</h2>
+
+        <p class="case-text">
+            To make the profile easier to find, we put the avatar next to the search field at the top of the map. A tap opened the
+            profile directly from the home screen. We tested the new entry point separately to see whether easier access would lead to
+            more contributions across Maps.
         </p>
 
         <img
             src="../img/profile/profile_case_6-min.jpg"
+            width="1880"
+            height="1968"
             alt="Profile entrypoint"
             loading="lazy"
         >
 
         <video
+            width="1920"
+            height="1080"
             autoplay
             loop
             muted
@@ -116,104 +191,128 @@
             <source src="../img/profile.mp4" type="video/mp4">
         </video>
 
-        <p>
-            Now, access to the profile is at the top level.
-            Also we increased searches and logins.
-        </p>
-
         <img
             src="../img/profile/profile_case_7-min.jpg"
+            width="1880"
+            height="1872"
             alt="Profile on top level"
             loading="lazy"
         >
 
-        <p>
-            Now it looks like a profile. But does this profile solve the tasks
-            of gathering and motivating? Not yet.
-        </p>
+        <h2 id="contributions">Give contributors a next step</h2>
 
-        <p>
-            Let's use a web view for the profile's content to ensure flexibility
-            and quickly test improvements.
+        <p class="case-text">
+            A record of past contributions is useful when you want to find something you've already shared. I wanted the profile to help
+            with the next contribution, too. We used a web view for the content area so we could try changes to what people saw and how it
+            was ordered without rebuilding the entire screen.
         </p>
 
         <img
             src="../img/profile/profile_case_8-min.jpg"
+            width="1880"
+            height="1944"
             alt="Web view profile"
             loading="lazy"
         >
 
-        <p>
-            Let's add motivation through statistics and achievements.
-            And let's add places you might have visited and ask you to rate them.
+        <p class="case-text">
+            I designed widgets that show a contributor's level and how often people view their reviews. We tested badges to recognize
+            active contributors. In the Impressions tab, we suggested places people might have visited so they could leave a
+            quick rating from the profile.
         </p>
 
         <img
             src="../img/profile/profile_case_9-min.jpg"
+            width="1880"
+            height="1928"
             alt="Statistics and achievements"
             loading="lazy"
         >
 
-        <p>
-            We are moving the profile items to an action carousel to free up space.
+        <p class="case-text">
+            To make room for that content, I grouped account shortcuts in a horizontal carousel. That kept those actions easy to reach
+            and gave the activity and review modules more space on the first screen.
         </p>
 
         <img
             src="../img/profile/profile_case_10-min.jpg"
+            width="1880"
+            height="1626"
             alt="Action carousel"
             loading="lazy"
         >
 
-        <p>
-            From the top header, you can share and access settings.
-            All states, done.
+        <p class="case-text">
+            I designed the native settings screen and put its shortcut in the actions carousel, with sharing in the header. In the
+            signed-out state, we explained that signing in lets people write reviews and gave them a button to do it from the profile.
         </p>
 
         <img
             src="../img/profile/profile_case_11-min.jpg"
+            width="1880"
+            height="1360"
             alt="Header actions"
             loading="lazy"
         >
 
-        <p>
-            This solution gathers content, but we should also curate it.
-            People trust their friends, so let's enable following and a reviews feed.
+        <h2 id="following">Make reviews a way to discover places</h2>
+
+        <p class="case-text">
+            The next version put Feed first in the profile, with a followers widget above it. People could still rate places
+            they'd visited in Impressions. The feed let them discover new places through reviews from people they follow.
         </p>
 
         <img
             src="../img/profile/profile_case_12-min.jpg"
+            width="1880"
+            height="1912"
             alt="Following and feed"
             loading="lazy"
         >
 
-        <p>
-            We added feed snippets and widgets with followers.
+        <p class="case-text">
+            Each review card brought together the author, rating, photos, and a link to the place. Readers could see who recommended it
+            and open the listing directly. The followers widget showed existing connections and had an empty state for people just starting out.
         </p>
 
         <img
             src="../img/profile/profile_case_13-min.jpg"
+            width="1880"
+            height="1292"
             alt="Feed snippets"
             loading="lazy"
         >
 
         <img
             src="../img/profile/profile_case_14-min.jpg"
+            width="1880"
+            height="784"
             alt="Followers widgets"
             loading="lazy"
         >
 
-        <p>
-            As a result, the profile is now easily accessible on the main screen
-            and is actively used.
+        <h2 id="results">Results</h2>
+
+        <p class="case-text">
+            People opened the profile more often after the home screen update. In a separate experiment, changing the profile's
+            entry point increased the amount of content people contributed across Maps.
         </p>
 
-        <p>
-            We receive more data, users share more, users can follow friends,
-            and the product becomes better.
+        <p class="case-text">
+            After the redesigned profile launched, people opened the feed more often. More people tapped on business listings in the feed,
+            and total taps on those listings grew. Reviews gave local businesses a way to be discovered while people were browsing
+            recommendations from people they follow.
+        </p>
+
+        <p class="case-text">
+            I designed how account tools, contributions, and recommendations fit together in the profile. I took that design from
+            concept and stakeholder alignment through launch on iOS and Android, working with product and engineering.
         </p>
 
         <img
             src="../img/profile/profile_case_15-min.jpg"
+            width="1880"
+            height="1864"
             alt="Final profile state"
             loading="lazy"
             class="last-img"
@@ -228,9 +327,9 @@
             <div class="project-meta__item">
                 <dt>Team</dt>
                 <dd>
-                    Designer — Alex Dyakov<br>
+                    Design lead — Alex Dyakov<br>
                     Product Manager<br>
-                    A lot of Developers
+                    Engineers
                 </dd>
             </div>
 
@@ -257,6 +356,41 @@
     <a href="https://medium.com/@glmrvn" target="_blank" rel="noopener noreferrer">medium</a>
     <a href="https://www.facebook.com/glmrvn" target="_blank" rel="noopener noreferrer">fb</a>
 </footer>
+
+<script>
+    const backLink = document.getElementById('case-back');
+    const projectHeader = document.querySelector('main > .project-meta');
+    new IntersectionObserver(([entry]) => {
+        backLink.hidden = entry.isIntersecting;
+    }).observe(projectHeader);
+
+    const contents = document.querySelector('.case-contents');
+    const chapters = [...contents.querySelectorAll('a')].map(link => ({
+        link,
+        target: document.getElementById(link.hash.slice(1))
+    }));
+    let activeLink = chapters[0].link;
+
+    function updateContents() {
+        if (!contents.getClientRects().length) return;
+
+        let currentLink = chapters[0].link;
+        for (const { link, target } of chapters) {
+            if (target.getBoundingClientRect().top > innerHeight / 4) break;
+            currentLink = link;
+        }
+
+        if (currentLink === activeLink) return;
+        activeLink.removeAttribute('aria-current');
+        currentLink.setAttribute('aria-current', 'location');
+        activeLink = currentLink;
+    }
+
+    window.addEventListener('scroll', updateContents, { passive: true });
+    window.addEventListener('resize', updateContents);
+    window.addEventListener('load', updateContents);
+    updateContents();
+</script>
 
 </body>
 </html>
