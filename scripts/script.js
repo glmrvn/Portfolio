@@ -57,9 +57,10 @@ if (chapters.length) {
     function updateContents() {
         if (!contents.getClientRects().length) return;
 
+        const atPageEnd = scrollY > 0 && Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight;
         let currentLink = chapters[0].link;
         for (const { link, target } of chapters) {
-            if (target.getBoundingClientRect().top > innerHeight / 4) break;
+            if (!atPageEnd && target.getBoundingClientRect().top > innerHeight / 4) break;
             currentLink = link;
         }
 

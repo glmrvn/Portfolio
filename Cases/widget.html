@@ -4,16 +4,28 @@
     <meta charset="UTF-8">
     <title>Alex Dyakov | Traffic Widget</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../style/case.css">
+    <link rel="stylesheet" href="../style/case.css?v=11">
+    <script defer src="../scripts/script.js?v=3"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-162849880-1"></script>
 </head>
 
 <body>
 
+<a class="site-nav__back site-nav__back--fixed" href="./" aria-label="Back to all cases" data-case-back-after="case-header" hidden>←</a>
+
+<nav class="site-nav site-nav__links case-contents" aria-label="On this page">
+    <a href="#overview" aria-current="location">Overview</a>
+    <a href="#process">Early Concepts</a>
+    <a href="#local-traffic">Traffic Near You</a>
+    <a href="#ios">Details</a>
+    <a href="#android">Android</a>
+    <a href="#results">Results</a>
+</nav>
+
 <main>
 
     <!-- Project meta -->
-    <section class="project-meta">
+    <section class="project-meta" id="case-header">
         <dl class="project-meta__grid">
 
             <div class="project-meta__item">
@@ -37,80 +49,73 @@
     <!-- Content -->
     <section class="wrap">
 
-        <p>iOS 14 gave users the ability to add widgets to any screen. We decided to support this feature in Yandex Maps, starting with one of the main reasons people use Maps every day — traffic information.</p>
+        <p id="overview">What’s traffic like near me, and how long will it take to get home or to work? When iOS 14 brought widgets to the Home Screen, we saw a chance to answer those questions right where people check their phones.</p>
 
         <img src="../img/traffic_widget/traffic_img_1-min.jpg" alt="">
 
-        <h2>Process</h2>
+        <h2 id="process">Early Concepts</h2>
 
-        <p class="case-text">My first idea was to create a level-based widget without a map. It simplified the way we could show traffic conditions using color coding and travel time to work or home.</p>
+        <p class="case-text">I started with a citywide traffic score and an estimate for the trip home or to work. I explored using color to make the severity readable at a glance. Some of the stronger colors drew too much attention on the Home Screen.</p>
 
         <img src="../img/traffic_widget/traffic_img_2-min.jpg" alt="">
 
-        <p class="case-text">I tried several color options, but many of them felt too aggressive and distracting.</p>
-
-        <p class="case-text">The main issue with this approach was context. The traffic level represented the whole city and didn’t reflect the user’s actual location.</p>
-
-        <p class="case-text">I explored an analogy with the weather widget. However, unlike weather, traffic conditions vary significantly within a city, which made a single level misleading.</p>
+        <p class="case-text">Apple’s Weather widget gave me a way to think about current conditions and what to expect later. For traffic, the citywide score left out a crucial detail. Even on a busy morning, the roads around you might be clear.</p>
 
         <img src="../img/traffic_widget/traffic_img_4-min.jpg" alt="">
 
-        <p class="case-text">That’s why I decided to show the actual map with a traffic layer. It allows users to understand the real situation around them. The traffic forecast remained useful, and the route button became more prominent.</p>
+        <h2 id="local-traffic">Traffic Near You</h2>
 
-        <p class="case-text">For small and medium widgets, the map covers roughly a 2 km radius. On larger devices, users see a wider area.</p>
+        <p class="case-text">I made a map of nearby roads the focus of the widget. I kept the citywide forecast where space allowed and turned the travel-time estimate into a shortcut to the route in Yandex Maps.</p>
 
         <img src="../img/traffic_widget/traffic_img_5-min.jpg" alt="">
 
-        <p class="case-text">This approach helps users make quick decisions — whether to go home, go to work, or choose a different route — based on visible congestion nearby.</p>
+        <p class="case-text">The local map and travel-time estimate update as traffic changes, so you can see how the morning is shaping up before you leave.</p>
 
         <img src="../img/traffic_widget/traffic_img_6-min.jpg" alt="">
 
-        <p class="case-text">The widget uses the same color palette as the main application, with four traffic congestion levels.</p>
+        <p class="case-text">I used the same traffic colors as Yandex Maps and designed states for when the traffic layer is off or data is unavailable.</p>
 
         <img src="../img/traffic_widget/traffic_img_7-min.jpg" alt="">
-        <img src="../img/traffic_widget/traffic_img_8-min.jpg" alt="">
 
-        <p class="case-text">The medium widget combines the map and forecast in one interface. Users can see citywide traffic, local congestion, and open routes or directions using the ETA button.</p>
+        <h2 id="ios">Details</h2>
 
-        <img src="../img/traffic_widget/traffic_img_9-min.jpg" alt="">
-
-        <p class="case-text">Weather conditions are also shown, as they can directly affect traffic and decision-making.</p>
-
-        <img src="../img/traffic_widget/traffic_img_10-min.jpg" alt="">
-
-        <p class="case-text">The large widget displays an extended map with a 6-hour traffic forecast.</p>
-
-        <img src="../img/traffic_widget/traffic_img_11-min.jpg" alt="">
-
-        <p class="case-text">Dark mode is supported and follows system settings.</p>
-
-        <img src="../img/traffic_widget/traffic_img_12-min.jpg" alt="">
-
-        <p class="case-text">For small widgets, I used the optical center instead of the geometric center. Placing the location exactly in the center looked visually unbalanced.</p>
+        <p class="case-text">On the small iOS widget, placing the location marker at the geometric center made the layout feel unbalanced. I adjusted the map framing so the marker sits at the optical center.</p>
 
         <img src="../img/traffic_widget/traffic_img_13-min.jpg" alt="">
 
-        <p class="case-text">On Android, we support all widget grid sizes and provide settings during widget setup.</p>
+        <p class="case-text">The medium widget adds room for the citywide score and hourly forecast. I used the same progression as Apple’s Weather widget, from current conditions to the next few hours.</p>
 
-        <img src="../img/traffic_widget/traffic_img_14-min.jpg" alt="">
+        <img src="../img/traffic_widget/traffic_img_9-min.jpg" alt="">
+        <img src="../img/traffic_widget/traffic_img_10-min.jpg" alt="">
 
-        <p class="case-text">Android users can configure traffic layers, map scale, and update intervals, making the widget flexible for power users.</p>
+        <p class="case-text">The large widget uses the extra space for a wider map and a longer forecast.</p>
 
-        <img src="../img/traffic_widget/traffic_img_15-min.jpg" alt="">
+        <img src="../img/traffic_widget/traffic_img_11-min.jpg" alt="">
 
-        <p class="case-text">Different zoom levels (14, 12, 10) provide control over map scale.</p>
+        <p class="case-text">All sizes follow the system’s light or dark appearance.</p>
 
-        <img src="../img/traffic_widget/traffic_img_16-min.jpg" alt="">
+        <img src="../img/traffic_widget/traffic_img_12-min.jpg" alt="">
 
-        <h2>Result</h2>
-
-        <p class="case-text">I designed onboarding screens explaining how to add widgets, especially important for iOS where widgets were a new feature.</p>
+        <p class="case-text">Since Home Screen widgets were new on iOS, I designed a short walkthrough showing how to add the traffic widget.</p>
 
         <img src="../img/traffic_widget/traffic_img_17-min.jpg" alt="">
 
-        <p class="case-text">Today, thousands of people use this widget daily on iOS and Android. Knowing that this work helps people make better everyday decisions is the most valuable outcome.</p>
+        <h2 id="android">Android</h2>
 
-        <img src="../img/traffic_widget/traffic_img_1-min.jpg" class="last-img" alt="">
+        <p class="case-text">On Android, we adapted the layout to the Home Screen grid so the widget could fit alongside the user’s apps and other widgets.</p>
+
+        <img src="../img/traffic_widget/traffic_img_14-min.jpg" alt="">
+
+        <p class="case-text">During setup, users can choose whether to show traffic and set the map scale, refresh interval, and theme. The map can focus on nearby streets or show a wider area.</p>
+
+        <img src="../img/traffic_widget/traffic_img_15-min.jpg" alt="">
+        <img src="../img/traffic_widget/traffic_img_16-min.jpg" alt="">
+
+        <h2 id="results">Results</h2>
+
+        <p class="case-text">The widget launched on iOS and Android, and people use it daily to check traffic from their Home Screen. When they’re ready to leave, they can open their route directly in Yandex Maps.</p>
+
+        <img src="../img/traffic_widget/traffic_img_8-min.jpg" class="last-img" alt="">
 
     </section>
 
