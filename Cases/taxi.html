@@ -4,16 +4,30 @@
     <meta charset="UTF-8">
     <title>Alex Dyakov | Taxi</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../style/case.css">
+    <link rel="stylesheet" href="../style/case.css?v=12">
+    <script defer src="../scripts/script.js?v=4"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-162849880-1"></script>
 </head>
 
 <body>
 
+<a class="site-nav__back site-nav__back--fixed" href="./" aria-label="Back to all cases" data-case-back-after="case-header" hidden>←</a>
+
+<nav class="site-nav site-nav__links case-contents" aria-label="On this page" data-case-contents-until="case-details">
+    <a href="#overview" aria-current="location">Overview</a>
+    <a href="#context">Context</a>
+    <a href="#research">Research</a>
+    <a href="#discovery">Discovery</a>
+    <a href="#booking">Booking</a>
+    <a href="#taxi-tab">Taxi Tab</a>
+    <a href="#ride-status">Ride Status</a>
+    <a href="#results">Results</a>
+</nav>
+
 <main>
 
         <!-- Project meta -->
-        <section class="project-meta">
+        <section class="project-meta" id="case-header">
             <dl class="project-meta__grid">
                 <div class="project-meta__item">
                     <dt>Project</dt>
@@ -34,75 +48,197 @@
 
     <section class="wrap">
 
-        <p>Maps help users navigate from point A to B, and taxi services are a natural extension of this utility ✦ We aimed to enhance user engagement and expand transactional opportunities by integrating taxi ordering into Yandex Maps, creating a seamless experience within the app ✦</p>
-    
-        <p>metrics. you can't fix what you can't measure. we will work with taxi orders, newcomers, user retention, and conversation rate.</p>
-        
-        <p>↓ research. below is illustrating how users place taxi orders within our app</p>
-        <img src="../img/taxi/taxi_case_1-min.gif" alt="" loading="lazy">
-    
-        <p>... it seems that ordering a taxi is not easy</p>
-        <img src="../img/taxi/taxi_case_2-min.gif" alt="" loading="lazy">
-        
-        <p>↓ research. let's ask people</p>
-        <img src="../img/taxi/taxi_case_3-min.jpg" alt="" loading="lazy">
-    
-        <p>result. many people don't know they can order a taxi in Maps. they search for places and build a route here, then open the taxi app</p>
-    
-        <p>↓ experiment. ok, let's add a taxi order button to the relevant scenarios (search / transit / routes)</p>
-        <img src="../img/taxi/taxi_case_4-min.jpg" alt="" loading="lazy">
-        <img src="../img/taxi/taxi_case_5-min.jpg" alt="" loading="lazy">
-    
-        <p>↓ experiment. we will show a taxi alternative for all types of routes</p>
-        <img src="../img/taxi/taxi_case_7-min.png" alt="" loading="lazy">
-    
-        <p>car routes ↓</p>
-        <img src="../img/taxi/taxi-case_6_1-min.jpg" alt="" loading="lazy">
-    
-        <p>public transport routes ↓</p>
-        <img src="../img/taxi/taxi-case_7_1-min.jpg" alt="" loading="lazy">
-    
-        <p>taxi orders are growing! ↗</p>
-        <img src="../img/taxi/taxi_case_8-min.jpg" alt="" loading="lazy">
-        <img src="../img/taxi/taxi_case_9-min.jpg" alt="" loading="lazy">
-    
-        <p>problem. click-outs convert to orders significantly worse than orders made within the app ✦</p>
-    
-        <p>what if we keep our users inside our app? but how? maybe fullscreen webview!</p>
-    
-        <p>↓ process. we need tariffs</p>
-        <img src="../img/taxi/taxi_case_11-min.jpg" alt="" loading="lazy">
-        <img src="../img/taxi/taxi_case_12-min.jpg" alt="" loading="lazy">
-    
-        <p>↓ process. also payment methods</p>
-        <img src="../img/taxi/taxi_case_13-min.jpg" alt="" loading="lazy">
-    
-        <p>of course, settings. done ⤷</p>
-        <img src="../img/taxi/taxi_case_13_1-min.jpg" alt="" loading="lazy">
-    
-        <p>↓ process. and the order status</p>
-        <img src="../img/taxi/taxi_case_14-min.jpg" alt="" loading="lazy">
-    
-        <p>we'll use them for all transactions in our product</p>
-        <img src="../img/taxi/taxi_case_15-min.jpg" alt="" loading="lazy">
-    
-        <p>↓ process. what about my orders history? done ⤷</p>
-        <img src="../img/taxi/taxi_case_16-min.jpg" alt="" loading="lazy">
-    
-        <p>↓ process. our orders are growing  ↑ but you do not seriously grow anything without an entry point on the main screen ✦</p>
-        <img src="../img/taxi/taxi_case_18-min.jpg" alt="" loading="lazy">
-    
-        <p>↓ process. pick up time and other features like in other taxi apps</p>
-        <img src="../img/taxi/taxi_case_19-min.jpg" alt="" loading="lazy">
-    
-        <p>→ result. we have significantly increased taxi orders, and they continue to grow. we are the top choice for new user acquisition, and millions of people use our service</p>
-        <img src="../img/taxi/taxi_case_17-min.jpg" alt="" loading="lazy">
-        <img src="../img/taxi/taxi_case_20-min.jpg" alt="" class="last-img" loading="lazy">
+        <p id="overview">
+            I led the design of Taxi in Maps over three years, from the moment people consider a ride through booking,
+            pickup, and tracking. Research and experiments helped me decide where to offer a ride and which parts of
+            the order to bring into Maps first.
+        </p>
+
+        <img src="../img/taxi/taxi_case_20-min.jpg" width="1880" height="1400"
+            alt="The Taxi tab, service class selection, and an active ride in Yandex Maps">
+
+        <h2 id="context">Context</h2>
+
+        <p class="case-text">
+            Yandex Maps wanted to grow the number of transactions completed in the app. People already used Maps
+            to find places and plan trips, so we brought booking and payment into those flows. Taxi was one part
+            of that strategy, alongside parking, scooter rentals, and other city services.
+        </p>
+
+        <p class="case-text">
+            Taxi was already available as a route option in Maps. People had to find it while planning a trip,
+            and the original flow sent them to Yandex Go to finish booking. To grow orders through Maps,
+            we needed to make it easier both to find a ride and to book one.
+        </p>
+
+        <h2 id="research">Research</h2>
+
+        <p class="case-text">
+            Could people find the taxi option in Maps? And what happened once they tapped it? I traced the paths
+            from search and directions to see where people discovered Taxi and where they dropped out before booking.
+        </p>
+
+        <img src="../img/taxi/taxi_case_1-min.gif" width="1880" height="770"
+            alt="The original paths from route planning to taxi orders, guidance, or exit" loading="lazy">
+        <img src="../img/taxi/taxi_case_2-min.gif" width="1880" height="770"
+            alt="The original path from search and place cards to a taxi order" loading="lazy">
+
+        <p class="case-text">
+            Then we asked people how they actually booked a ride. We talked to people who ordered through Maps,
+            people who used Go, and people who used other taxi services. Many used Maps to pick a destination
+            and still didn’t realize they could order a ride there.
+        </p>
+
+        <img src="../img/taxi/taxi_case_3-min.jpg" width="1880" height="894"
+            alt="Research sessions observing how people planned and booked trips" loading="lazy">
+
+        <p class="case-text">
+            We followed up after testing the home-screen Taxi tab. Some riders found it hard to move their pickup pin
+            or tell which payment method was selected. Others missed ride options they knew from Go, like a child seat.
+            Some found Go easier because it was already set up the way they liked.
+        </p>
+
+        <h2 id="discovery">Making Taxi Easier to Find</h2>
+
+        <p class="case-text">
+            What if you could see the fare as soon as you found the place? We tested a Taxi button next to Directions,
+            with the estimated fare right on the button.
+        </p>
+
+        <img src="../img/taxi/taxi_case_4-min.jpg" width="1880" height="792"
+            alt="A place card experiment adding a taxi fare next to Directions" loading="lazy">
+
+        <p class="case-text">
+            At a transit stop, the question was more immediate. Do I wait for the bus or call a taxi?
+            I put the taxi fare and pickup time next to the upcoming departures so people could compare them on the spot.
+        </p>
+
+        <img src="../img/taxi/taxi_case_5-min.jpg" width="1880" height="832"
+            alt="Taxi entry points on a stop card and alongside transit departures" loading="lazy">
+
+        <p class="case-text">
+            I also tried putting taxi right in the route comparison. People could see the fare and travel time there,
+            with their starting point and destination already filled in.
+        </p>
+
+        <img src="../img/taxi/taxi_case_7-min.png" width="1880" height="894"
+            alt="Taxi alternatives in driving and public transport route comparisons" loading="lazy">
+
+        <p class="case-text">
+            For driving routes, I added a taxi card alongside the other drives. Selecting it showed the pickup point
+            and wait time on the map and made choosing a service class the next step.
+        </p>
+
+        <img src="../img/taxi/taxi-case_6_1-min.jpg" width="1880" height="1858"
+            alt="Selecting a taxi alternative to a driving route and previewing its pickup point" loading="lazy">
+
+        <p class="case-text">
+            For public transport, I put taxi alongside the bus and metro routes. People could compare the fare and total
+            travel time, then see how soon the car could pick them up.
+        </p>
+
+        <img src="../img/taxi/taxi-case_7_1-min.jpg" width="1880" height="1858"
+            alt="Selecting a taxi alternative to a public transport route" loading="lazy">
+
+        <p class="case-text">
+            More people found their way to the Taxi tab. We also tried making the button bigger on airport and station
+            cards, and orders stayed flat. The next hurdle was finishing the booking. Fewer people completed it when Maps
+            sent them to another app.
+        </p>
+
+        <img src="../img/taxi/taxi_case_8-min.jpg" width="1880" height="770"
+            alt="Routes as a path into the Taxi tab and a completed order" loading="lazy">
+        <img src="../img/taxi/taxi_case_9-min.jpg" width="1880" height="800"
+            alt="Search and place cards as additional paths into the Taxi tab and a completed order" loading="lazy">
+
+        <h2 id="booking">Booking in Maps</h2>
+
+        <p class="case-text">
+            What if we kept the booking in Maps? I started with the choices you make before ordering. The route overview
+            let you compare ride classes, choose how to pay, and set ride preferences. Go’s embedded booking screen
+            handled the rest inside Maps.
+        </p>
+
+        <img src="../img/taxi/taxi_case_12-min.jpg" width="1880" height="1082"
+            alt="The earlier order button alongside the route overview with ride classes, payment, and settings" loading="lazy">
+
+        <p class="case-text">
+            I designed the service-class picker for the moments when prices were still loading or only one class
+            was available, plus light and dark versions of each state.
+        </p>
+
+        <img src="../img/taxi/taxi_case_11-min.jpg" width="1880" height="1128"
+            alt="Service-class picker states for loading, one available class, and light and dark modes" loading="lazy">
+
+        <p class="case-text">
+            How do I pay for this ride? I added a payment picker to the route sheet. You could check what was selected,
+            use or add a card, or switch to cash or Apple Pay before ordering.
+        </p>
+
+        <img src="../img/taxi/taxi_case_13-min.jpg" width="1880" height="946"
+            alt="Payment method selection with cards, cash, and Apple Pay" loading="lazy">
+
+        <p class="case-text">
+            The expanded sheet kept the other choices close to the order button, including a note to the driver
+            and the option to bring a pet.
+        </p>
+
+        <img src="../img/taxi/taxi_case_13_1-min.jpg" width="1880" height="1848"
+            alt="The collapsed booking sheet and expanded ride preferences" loading="lazy">
+
+        <h2 id="taxi-tab">Taxi on the Home Screen</h2>
+
+        <p class="case-text">
+            What if you opened Maps because you already knew you wanted a taxi? I designed a tab where you could
+            start from your current location, move the pickup point, and choose a destination or tap a suggestion like Home.
+        </p>
+
+        <img src="../img/taxi/taxi_case_18-min.jpg" width="1880" height="1858"
+            alt="The Taxi tab on the Maps home screen and the pickup and destination flow" loading="lazy">
+
+        <p class="case-text">
+            The pickup pin shows where to meet the driver and how long the wait might be. I designed different states
+            for when the pickup matched the user’s location and when it had been moved. Destination suggestions showed
+            estimated travel times, so regular trips could start with a tap.
+        </p>
+
+        <img src="../img/taxi/taxi_case_19-min.jpg" width="1880" height="940"
+            alt="Pickup pin states and destination suggestions with estimated travel times" loading="lazy">
+
+        <h2 id="ride-status">Ride Status</h2>
+
+        <p class="case-text">
+            Once you’ve ordered, the questions change. Has a driver accepted? Where’s the car? I designed a ride card
+            that stayed on the map and updated as Maps found a driver, the car approached, and the wait at pickup began.
+        </p>
+
+        <img src="../img/taxi/taxi_case_14-min.jpg" width="1880" height="1784"
+            alt="Active ride card states for matching a driver, arrival, waiting, and connection loss" loading="lazy">
+
+        <p class="case-text">
+            I extended the same card pattern to other active transactions, including parking and scooter rentals.
+            We also added ride history to the Maps profile so riders could find a past trip and get help with it.
+        </p>
+
+        <img src="../img/taxi/taxi_case_15-min.jpg" width="1880" height="1120"
+            alt="The active-order card adapted to taxi, parking, scooters, and other services" loading="lazy">
+        <img src="../img/taxi/taxi_case_16-min.jpg" width="1880" height="1660"
+            alt="The Maps profile entry for ride history and help with a past order" loading="lazy">
+
+        <h2 id="results">Results</h2>
+
+        <p class="case-text">
+            More people who tapped Order completed a booking once ride options were available in Maps. The home-screen
+            Taxi tab increased total orders and brought in more people placing their first order through Maps.
+        </p>
+
+        <img src="../img/taxi/taxi_case_17-min.jpg" width="1880" height="914"
+            alt="Taxi orders in Maps grew over time" class="last-img" loading="lazy">
     
     </section>
     
     <!-- Team & details -->
-    <section class="project-meta">
+    <section class="project-meta" id="case-details">
         <dl class="project-meta__grid">
 
             <div class="project-meta__item">
@@ -110,13 +246,21 @@
                 <dd>
                     Designer — Alex Dyakov<br>
                     Product Manager<br>
-                    A lot of Developers
+                    Developers
                 </dd>
             </div>
 
             <div class="project-meta__item">
-                <dt>Type</dt>
-                <dd>Project</dd>
+                <dt>Publications</dt>
+                <dd>
+                    <a href="https://vc.ru/services/555465-yandeks-karty-obnovili-prilozhenie-c-glavnogo-ekrana-mozhno-vyzvat-taksi-ili-arendovat-samokat" target="_blank" rel="noopener noreferrer" hreflang="ru">vc.ru</a><br>
+                    <a href="https://www.sostav.ru/publication/yandeks-karty-57955.html" target="_blank" rel="noopener noreferrer" hreflang="ru">Sostav</a><br>
+                    <a href="https://srsly.ru/article/show/24299/" target="_blank" rel="noopener noreferrer" hreflang="ru">SRSLY</a><br>
+                    <a href="https://rozetked.me/news/26740-yandeks-obnovil-glavnyy-ekran-prilozheniya-karty-s-bystrym-dostupom-k-taksi" target="_blank" rel="noopener noreferrer" hreflang="ru">Rozetked</a><br>
+                    <a href="https://www.ixbt.com/news/2022/12/06/jandeks-karty-obnovilis-i-stali-udobnee-snachala-dlja-android-a-skoro-i-dlja-ios.html" target="_blank" rel="noopener noreferrer" hreflang="ru">iXBT</a><br>
+                    <a href="https://habr.com/ru/articles/703700/" target="_blank" rel="noopener noreferrer" hreflang="ru">Habr</a><br>
+                    <a href="https://texterra.ru/blog/kak-polzovatsya-yandeks-kartami-taksi-peshekhodu-voditelyu-gruzovogo-transporta.html" target="_blank" rel="noopener noreferrer" hreflang="ru">TexTerra</a>
+                </dd>
             </div>
 
             <div class="project-meta__item">
